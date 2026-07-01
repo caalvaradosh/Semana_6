@@ -1,14 +1,16 @@
 from modelos.producto import Producto
 
 
+# Clase hija que representa un platillo
 class Platillo(Producto):
-    def __init__(self, nombre, precio, tipo_platillo, disponible=True):
-        super().__init__(nombre, precio, disponible)
+
+    def __init__(self, platillo, precio, tipo_platillo, disponible=True):
+        super().__init__(platillo, precio, disponible)
         self.tipo_platillo = tipo_platillo
 
+    # Polimorfismo: sobrescribe el método de la clase padre
     def mostrar_informacion(self):
         return (
-            f"Platillo: {self.nombre} | "
-            f"Tipo: {self.tipo_platillo} | "
-            f"Precio: ${self.obtener_precio():.2f}"
+            super().mostrar_informacion()
+            + f" | Tipo de platillo: {self.tipo_platillo}"
         )

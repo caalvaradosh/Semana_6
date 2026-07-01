@@ -1,14 +1,16 @@
 from modelos.producto import Producto
 
 
+# Clase hija que representa una bebida
 class Bebida(Producto):
-    def __init__(self, nombre, precio, volumen_ml, disponible=True):
-        super().__init__(nombre, precio, disponible)
+
+    def __init__(self, bebida, precio, volumen_ml, disponible=True):
+        super().__init__(bebida, precio, disponible)
         self.volumen_ml = volumen_ml
 
+    # Polimorfismo: sobrescribe el método de la clase padre
     def mostrar_informacion(self):
         return (
-            f"Bebida: {self.nombre} | "
-            f"Volumen: {self.volumen_ml} ml | "
-            f"Precio: ${self.obtener_precio():.2f}"
+            super().mostrar_informacion()
+            + f" | Volumen: {self.volumen_ml} ml"
         )
